@@ -12,7 +12,7 @@ const adminRoutes = express.Router();
 
 adminRoutes.post("/tour-packages", verifyAuth, createTourPackage);
 adminRoutes.get("/tour-packages", getAllTourPackages);
-adminRoutes.get("/tour-packages/:id", verifyAuth, getTourPackageById);
+adminRoutes.get("/tour-packages/:id", getTourPackageById);
 adminRoutes.put("/tour-packages/:id", verifyAuth, updateTourPackage);
 adminRoutes.delete("/tour-packages/:id", verifyAuth, deleteTourPackage);
 

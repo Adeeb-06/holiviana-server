@@ -1,16 +1,8 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
-export interface IIncludedItem {
-  title: string;
-}
-
-export interface IExcludedItem {
-  title: string;
-}
 
 export interface IPlace {
   name: string;
-  image?: string;
 }
 
 export interface ITourPackage extends Document {
@@ -41,12 +33,10 @@ export interface ITourPackage extends Document {
   bookedSeats?: number;
 
   coverImage: string;
-  gallery: string[];
 
   places: IPlace[];
 
-  included: IIncludedItem[];
-  excluded: IExcludedItem[];
+
 
   contactNumbers: string[];
 
@@ -55,35 +45,10 @@ export interface ITourPackage extends Document {
     details?: string;
   };
 
-  status: "draft" | "published" | "completed";
-
-  isFeatured: boolean;
-
   createdAt: Date;
   updatedAt: Date;
 }
 
-const IncludedItemSchema = new Schema<IIncludedItem>(
-  {
-    title: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-  },
-  { _id: false }
-);
-
-const ExcludedItemSchema = new Schema<IExcludedItem>(
-  {
-    title: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-  },
-  { _id: false }
-);
 
 const PlaceSchema = new Schema<IPlace>(
   {
@@ -91,9 +56,6 @@ const PlaceSchema = new Schema<IPlace>(
       type: String,
       required: true,
       trim: true,
-    },
-    image: {
-      type: String,
     },
   },
   { _id: false }
@@ -190,23 +152,8 @@ const TourPackageSchema = new Schema<ITourPackage>(
       required: true,
     },
 
-    gallery: {
-      type: [String],
-      default: [],
-    },
-
     places: {
       type: [PlaceSchema],
-      default: [],
-    },
-
-    included: {
-      type: [IncludedItemSchema],
-      default: [],
-    },
-
-    excluded: {
-      type: [ExcludedItemSchema],
       default: [],
     },
 
@@ -225,17 +172,6 @@ const TourPackageSchema = new Schema<ITourPackage>(
       details: {
         type: String,
       },
-    },
-
-    status: {
-      type: String,
-      enum: ["draft", "published", "completed"],
-      default: "draft",
-    },
-
-    isFeatured: {
-      type: Boolean,
-      default: false,
     },
   },
   {

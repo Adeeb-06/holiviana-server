@@ -3,18 +3,69 @@ import TourPackage from "../models/TourPackage";
 
 export const createTourPackage = async (req: Request, res: Response) => {
   try {
+    const {
+      title,
+      slug,
+      shortDescription,
+      startingLocation,
+      destination,
+      durationDays,
+      durationNights,
+      departureDate,
+      returnDate,
+      price,
+      coverImage,
+      transport,
+    } = req.body;
+
+    // Validate required fields
+    if (
+      !title ||
+      !slug ||
+      !shortDescription ||
+      !startingLocation ||
+      !destination ||
+      !durationDays ||
+      !durationNights ||
+      !departureDate ||
+      !returnDate ||
+      !price ||
+      !coverImage ||
+      !transport?.type
+    ) {
+      return res.status(400).json({
+        message: "Validation Error: Please provide all required fields.",
+      });
+    }
+
     const newPackage = new TourPackage(req.body);
     const savedPackage = await newPackage.save();
     res.status(201).json(savedPackage);
   } catch (error: any) {
     console.error("Error creating tour package:", error);
+    // Handle mongoose duplicate key error (e.g. slug)
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "A package with this slug already exists." });
+    }
     res.status(500).json({ message: "Failed to create tour package", error: error.message });
   }
 };
 
 export const getAllTourPackages = async (req: Request, res: Response) => {
   try {
-    const packages = await TourPackage.find();
+    const packages = await TourPackage.find().select({
+      _id: 1,
+      title: 1,
+      slug: 1,
+      shortDescription: 1,
+      coverImage: 1,
+      destination: 1,
+      durationDays: 1,
+      departureDate: 1,
+      returnDate: 1,
+      price: 1,
+      seatLimit: 1,
+    });
     res.status(200).json(packages);
   } catch (error: any) {
     console.error("Error fetching tour packages:", error);

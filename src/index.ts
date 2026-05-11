@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import connectDB from "./config/db";
 import adminRoutes from "./routes/adminRoutes";
 
 dotenv.config();
@@ -12,7 +13,7 @@ app.use(
   cors({
     origin: "http://localhost:3000",
     credentials: true,
-  })
+  }),
 );
 app.use(express.json());
 
@@ -23,6 +24,9 @@ app.get("/", (req: Request, res: Response) => {
   res.send("Hello from Express & TypeScript Server!");
 });
 
-app.listen(port, () => {
-  console.log(`Server is running at http://localhost:${port}`);
+// Connect to Database and start server
+connectDB().then(() => {
+  app.listen(port, () => {
+    console.log(`Server is running at http://localhost:${port}`);
+  });
 });
